@@ -1,0 +1,16 @@
+v1,2147483647,1
+__time,0,0,473
+database_name,0,2559,3063
+event_id,0,911,1532
+index.drd,0,7440,7976
+ingestion_latency_ms,0,473,911
+metadata.drd,0,7976,8230
+operation_type,0,4087,4602
+payload_after,0,6457,7440
+record_pk,0,4602,5131
+schema_definition,0,5696,6457
+schema_fingerprint,0,5131,5696
+schema_name,0,3063,3570
+source_system,0,1532,2048
+source_type,0,2048,2559
+table_name,0,3570,4087

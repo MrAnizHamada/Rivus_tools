@@ -1,0 +1,8 @@
+model_list:
+  - model_name: "*"
+    litellm_params:
+      model: nvidia_nim/deepseek-ai/deepseek-v4-flash
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: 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
+litellm_settings:
+  drop_params: true

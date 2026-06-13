@@ -1,0 +1,15 @@
+v1,2147483647,1
+__time,0,0,468
+_cdc_ingested_at,0,5574,6098
+can_be_purchased,0,4028,4532
+can_be_sold,0,3524,4028
+category_name,0,1495,2008
+index.drd,0,6098,6600
+is_active,0,3020,3524
+metadata.drd,0,6600,6730
+product_id,0,468,970
+product_name,0,970,1495
+product_type,0,2008,2513
+sale_price,0,2513,3020
+unit_of_measure,0,4532,5050
+updated_at,0,5050,5574

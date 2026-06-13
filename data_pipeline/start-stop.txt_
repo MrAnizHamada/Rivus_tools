@@ -1,0 +1,18 @@
+cd ~/Development/DevStack/data_pipeline
+
+docker-compose up -d
+
+docker-compose down
+
+cd ~/Development/DevStack/metatron/druid-2021.2
+./start-single.sh
+
+cd ~/Development/DevStack/odoo
+docker-compose up -d
+
+
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+cd ~/Development/DevStack/metatron/metatron-discovery/discovery-distribution/target/metatron-discovery-2021.3-SNAPSHOT-20260411121334
+bin/metatron.sh start
+

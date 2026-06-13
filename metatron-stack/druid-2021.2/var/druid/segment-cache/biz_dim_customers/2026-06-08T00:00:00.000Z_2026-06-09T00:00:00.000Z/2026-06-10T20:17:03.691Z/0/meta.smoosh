@@ -1,0 +1,17 @@
+v1,2147483647,1
+__time,0,0,468
+_cdc_ingested_at,0,6638,7162
+active,0,5610,6114
+city,0,2525,3037
+country_id,0,3037,3539
+customer_rank,0,3539,4040
+email,0,1489,2007
+id,0,468,971
+index.drd,0,7162,7632
+job_title,0,4541,5059
+metadata.drd,0,7632,7762
+name,0,971,1489
+notes,0,5059,5610
+phone,0,2007,2525
+supplier_rank,0,4040,4541
+updated_at,0,6114,6638

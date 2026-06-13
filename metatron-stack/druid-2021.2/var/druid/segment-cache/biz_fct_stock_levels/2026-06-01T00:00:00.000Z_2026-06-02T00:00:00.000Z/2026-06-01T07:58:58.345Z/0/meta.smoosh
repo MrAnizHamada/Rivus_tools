@@ -1,0 +1,17 @@
+v1,2147483647,1
+__time,0,0,473
+_cdc_ingested_at,0,9794,10319
+category_name,0,3648,4361
+index.drd,0,10319,10915
+location_id,0,4361,4939
+location_name,0,4939,5536
+location_type,0,5536,6045
+lot_id,0,6547,7166
+metadata.drd,0,10915,11046
+product_id,0,1400,2313
+product_name,0,2313,3648
+quant_id,0,473,1400
+quantity_available,0,8843,9794
+quantity_on_hand,0,7166,8145
+quantity_reserved,0,8145,8843
+warehouse_id,0,6045,6547

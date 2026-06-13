@@ -1,0 +1,30 @@
+98115a24a1 #3755 Release druid-2021.2
+2c9ce21e07 #3754 isNull on bitset column throws exception
+03fff73d91 #3753 Fix test fails
+034692d5c3 #3752 More bitset functions
+d32b68d7b0 #3749 Invalid value matcher for count aggregator with field and predicate specified
+6beec23380 #3747 Port regex filter using FST from apache Pinot
+69ab8aeb40 #3742 Support FST indexing on dictionary
+0838ba9ca2 #3735 Support building tuning config in parquet/orc resolver
+3532e9645c #3734 Exception with table datasource in join element
+3b5db9f49e #3731 Support direct evaluation of bitset index
+2d433ded8f #3730 Decouple dimension type from string type
+7f0246359e #3723 BitmapIndexSelector.getBitmapIndex should return null if bitmap index is not provided
+279022a105 #3722 Support inverted index for bitset column
+7d109e533f #3714 Support filter on bitset type
+ce8b50a298 #3712 Add some functions dealing bitset
+4577a6b7d7 #3709 Support indexing as bitset type and querying on it
+21fc543d34 #3708 Introduce extractHints for aggregator factory
+a06040ca76 #3705 Translate explicit 'null' string for numeric column as null
+aedfb585bb #3701 Support LOAD for non-schema aware format
+520e3e0e70 #3700 Transient rows for query is not cleaned-up timely manner
+f4635569b0 #3697 Channel closed even when it succeeded and returned to pool
+3ff6e07b55 #3693 Set proper context loader for schema resolver
+f1e6904626 #3692 Return QIE instead of RE when channel disconnected
+2c034b2fc3 #3689 Discard MergeIndexSorting which can make invalid result
+b201655bdd #3688 Fix exception on search query not-using cache
+c632ddc83a #3685 Support ITEM operator conversion in SQL
+14d11e53cd #3684 StackOverflow from accessing array virtual column
+db59d37f3c #3681 Provide page key for buffered aggregator
+c655ff1d94 #3680 Optimize case function with many params
+e70126d949 #3679 Minor test cleanups

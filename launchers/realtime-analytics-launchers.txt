@@ -1,0 +1,128 @@
+Realtime Analytics - Local Launcher Guide (Ubuntu)
+
+Goal
+Start the required Docker Compose stacks with the correct order and folders.
+
+Important
+- Open each command from a normal terminal window (Ctrl+Alt+T).
+- You can run all commands from one terminal, but using separate terminals is easier for logs.
+- Run only one Odoo stack at a time (do not run both /DevStack/odoo and /realtime-analytics/tools/odoo together).
+
+------------------------------------------------------------
+1) Start Odoo + PostgreSQL source database
+------------------------------------------------------------
+If you are using your main Odoo folder (recommended, since you already configured WAL there):
+
+cd ~/Documents/Development/DevStack/odoo
+docker compose up -d
+docker compose ps
+
+Check UI:
+http://localhost:9019
+
+------------------------------------------------------------
+2) Start Kafka + Debezium + n8n + Kafka UI (data_pipeline stack)
+------------------------------------------------------------
+This is the file you asked to launch:
+~/Documents/Development/DevStack/data_pipeline/docker-compose.yml
+
+Note:
+There is another copy at:
+~/Documents/Development/DevStack/realtime-analytics/tools/data_pipeline/docker-compose.yml
+Use only one of them to avoid confusion. Recommended: use /DevStack/data_pipeline.
+
+cd ~/Documents/Development/DevStack/data_pipeline
+docker compose pull
+docker compose up -d
+docker compose ps
+
+Quick checks:
+curl -s http://localhost:28083/connectors
+curl -s http://localhost:25678/healthz
+
+Expected URLs:
+- Debezium:    http://localhost:28083
+- n8n:         http://localhost:25678
+- Kafka UI:    http://localhost:28080
+- Kafka broker (host): localhost:29092
+
+------------------------------------------------------------
+3) Prepare and start realtime-analytics-pipeline project services
+------------------------------------------------------------
+Go to project folder:
+
+cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+
+First-time setup (.env):
+cp .env.example .env
+
+Edit .env and set real values (at minimum):
+- ODOO_DB_PASSWORD=anishamada123
+- MART_POSTGRES_PASSWORD=<your value>
+- ODOO_DB_NAME=postgres   (important for your current Odoo compose)
+
+Then start with bootstrap:
+./scripts/bootstrap.sh
+
+What bootstrap does:
+- Checks WAL config
+- Connects Debezium container to Odoo docker network
+- Starts pipeline services (analytics mart, supervisor, sync)
+- Waits for supervisor status endpoint
+
+Pipeline health check:
+curl -s http://localhost:9999/status
+
+------------------------------------------------------------
+4) n8n workflow import
+------------------------------------------------------------
+Open:
+http://localhost:25678
+
+Import file:
+~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline/n8n-workflows/cdc-routing-workflow.json
+
+For Kafka credentials in n8n, use broker:
+localhost:29092
+
+------------------------------------------------------------
+5) Useful day-2 commands
+------------------------------------------------------------
+Data pipeline stack (Kafka/Debezium/n8n):
+cd ~/Documents/Development/DevStack/data_pipeline
+docker compose ps
+docker compose logs -f --tail=200
+docker compose down
+
+Realtime analytics pipeline stack:
+cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+docker compose ps
+docker compose logs -f --tail=200 pipeline_supervisor data_mart_sync analytics_mart_postgres
+docker compose down
+
+Odoo stack:
+cd ~/Documents/Development/DevStack/odoo
+docker compose ps
+docker compose logs -f --tail=200
+docker compose down
+
+------------------------------------------------------------
+6) Optional additive V2 path (new services only)
+------------------------------------------------------------
+This runs the new curated/reconciliation/sync path without replacing the old one.
+
+cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+cp -n .env.v2.example .env.v2
+# edit .env.v2 and set passwords
+./scripts/bootstrap_v2.sh
+
+V2 operations:
+cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+docker compose -f docker-compose.v2.yml ps
+docker compose -f docker-compose.v2.yml logs -f --tail=200
+# (re)submit V2 Druid supervisor when needed
+./scripts/submit_druid_supervisor_v2.sh
+# verify Druid supervisors/datasources
+curl -s http://localhost:8081/druid/indexer/v1/supervisor
+curl -s http://localhost:8081/druid/coordinator/v1/datasources
+docker compose -f docker-compose.v2.yml down

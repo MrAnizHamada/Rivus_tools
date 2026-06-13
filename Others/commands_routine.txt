@@ -1,0 +1,84 @@
+Use this exact start/stop routine whenever you want.
+
+Start
+
+ 1. Odoo source DB
+
+ cd ~/Documents/Development/DevStack/odoo
+ docker compose up -d
+
+ 1. Kafka + Debezium + n8n
+
+ cd ~/Documents/Development/DevStack/data_pipeline
+ docker compose up -d
+
+ 1. Core realtime pipeline (V1)
+
+ cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+ docker compose up -d
+./scripts/bootstrap.sh
+
+
+ 1. V2 path (if you use it)
+
+ cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+ docker compose -f docker-compose.v2.yml up -d
+
+ 1. Druid + Metatron
+
+ cd ~/Documents/Development/DevStack
+ ./start_all.sh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Stop (reverse order)
+
+ 1. Druid + Metatron
+
+ cd ~/Documents/Development/DevStack
+ ./stop_all.sh
+
+ 1. V2 path
+
+ cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+ docker compose -f docker-compose.v2.yml down
+
+ 1. Core realtime pipeline (V1)
+
+ cd ~/Documents/Development/DevStack/realtime-analytics/projects/realtime-analytics-pipeline
+ docker compose -f docker-compose.yml down
+
+ 1. Kafka + Debezium + n8n
+
+ cd ~/Documents/Development/DevStack/data_pipeline
+ docker compose down
+
+ 1. Odoo
+
+ cd ~/Documents/Development/DevStack/odoo
+ docker compose down
+
+
+
+
+
+
+
+
+
+
+
+ deactivate
+ source .venv/bin/activate

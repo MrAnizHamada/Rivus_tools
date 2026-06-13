@@ -1,0 +1,11 @@
+v1,2147483647,1
+__time,0,0,472
+full_path,0,2795,4264
+index.drd,0,6975,7315
+is_active,0,6371,6975
+location_id,0,472,1664
+location_name,0,1664,2795
+location_type,0,4264,4999
+metadata.drd,0,7315,7446
+parent_location_id,0,4999,5726
+warehouse_id,0,5726,6371

@@ -1,0 +1,15 @@
+v1,2147483647,1
+__time,0,0,473
+_cdc_ingested_at,0,9007,9680
+amount_total,0,4056,5239
+created_at,0,7531,8290
+customer_id,0,2624,3302
+customer_name,0,3302,4056
+date_order,0,5828,6880
+id,0,473,1500
+index.drd,0,9680,10156
+metadata.drd,0,10156,10287
+order_number,0,1500,2624
+order_status,0,5239,5828
+updated_at,0,8290,9007
+validity_date,0,6880,7531

@@ -1,0 +1,13 @@
+v1,2147483647,1
+__time,0,0,476
+_cdc_ingested_at,0,4757,5282
+company_id,0,3179,3681
+employee_id,0,476,1003
+full_name,0,1003,1549
+index.drd,0,5282,5674
+is_active,0,3681,4186
+manager_id,0,2641,3179
+metadata.drd,0,5674,5804
+updated_at,0,4186,4757
+work_email,0,1549,2095
+work_phone,0,2095,2641
